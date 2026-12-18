@@ -128,20 +128,14 @@ export function drawCardFace(ctx, card, x, y, w, h, opts = {}) {
     ctx.beginPath(); ctx.arc(rx, ry, Math.max(1.6, w * 0.02), 0, Math.PI * 2); ctx.fill();
   }
 
-  // Corner rank + glyph, readable at thumbnail size; mirrored at bottom right.
+  // Corner rank + glyph, readable at thumbnail size. Top-left only: a mirrored
+  // bottom-right rank collided with the name plate's power/ability text.
   const rankLabel = card.court ? '★' : String(card.rank);
   ctx.fillStyle = house.ink;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = `900 ${Math.round(w * 0.3)}px Georgia, 'Times New Roman', serif`;
   ctx.fillText(rankLabel, x + w * 0.19, y + h * 0.13);
   drawGlyph(ctx, house.glyph, x + w * 0.19, y + h * 0.27, w * 0.1, house.bright, house.bright);
-  ctx.save();
-  ctx.translate(x + w * 0.81, y + h * 0.87);
-  ctx.rotate(Math.PI);
-  ctx.fillStyle = house.ink;
-  ctx.font = `900 ${Math.round(w * 0.24)}px Georgia, serif`;
-  ctx.fillText(rankLabel, 0, 0);
-  ctx.restore();
 
   // Power gem, top right.
   const gemR = w * 0.155;

@@ -60,8 +60,8 @@ export function stageCover() {
   view.effects.burst(640, 400, '#ffd76a', 26, 190, 0.9, 3);
   view.effects.embers(640, 430, 22);
   view.effects.update(0.28);
-  view.effects.popup(640, 300, 'IGNITE +4', '#ffb03a', 1.25);
-  view.effects.popup(361, 300, 'FULL COURT +4', '#7ed9ff', 0.95);
+  view.effects.popup(640, 306, 'IGNITE +4', '#ffb03a', 0.95);
+  view.effects.popup(361, 306, 'FULL COURT +4', '#7ed9ff', 0.8);
   view.effects.popups.forEach((p) => { p.age = 0.35; });
   return view;
 }

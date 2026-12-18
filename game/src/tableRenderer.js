@@ -15,7 +15,7 @@ export const LANE_W = 266;
 export const RIVAL_ZONE_Y = 196;
 export const PLAYER_ZONE_Y = 360;
 export const ZONE_H = 122;
-export const HAND_Y = 540;
+export const HAND_Y = 530;
 export const HAND_CARD_W = 116;
 export const HAND_CARD_H = 162;
 
@@ -37,7 +37,7 @@ export function handCardRects(count) {
   const startX = 640 - totalW / 2;
   for (let i = 0; i < count; i += 1) {
     const tilt = count > 1 ? (i / (count - 1) - 0.5) * 0.05 : 0;
-    rects.push({ x: startX + i * step, y: HAND_Y + Math.abs(i - (count - 1) / 2) * 4, w: HAND_CARD_W, h: HAND_CARD_H, tilt });
+    rects.push({ x: startX + i * step, y: HAND_Y + Math.abs(i - (count - 1) / 2) * 2, w: HAND_CARD_W, h: HAND_CARD_H, tilt });
   }
   return rects;
 }
@@ -171,6 +171,14 @@ function drawHeatPool(ctx, match, x, y, w, time) {
   ctx.strokeStyle = '#ff8c2e'; ctx.lineWidth = 2.5; ctx.stroke();
   const flameScale = 0.55 + heatFrac * 0.75 + Math.sin(time * 9) * 0.04;
   drawGlyph(ctx, 'flame', cx, cy + 4, 30 * flameScale, '#ffb03a', '#ff6a1a');
+  // Heat count on a dark pill with a dark outline, so it never drowns in the flame.
+  ctx.fillStyle = 'rgba(20,8,2,0.9)';
+  roundRect(ctx, cx - 17, cy + 17, 34, 25, 12); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,215,106,0.85)'; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.font = '900 21px Georgia, serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 5; ctx.strokeStyle = '#140802'; ctx.lineJoin = 'round';
+  ctx.strokeText(String(match.heat), cx, cy + 30);
   text(ctx, String(match.heat), cx, cy + 30, 21, '#fff3d6', 'center', 900);
   // Heat pips: the first three are the Ignite price.
   for (let i = 0; i < 12; i += 1) {
@@ -363,13 +371,18 @@ function drawDuelTable(ctx, view) {
   view.handRects = rects;
   hand.forEach((card, i) => {
     const r = rects[i];
-    const lift = view.selected === i ? -20 : view.hoverCard === i ? -10 : 0;
+    const lift = view.selected === i ? -12 : view.hoverCard === i ? -6 : 0;
     ctx.save();
     ctx.translate(r.x + r.w / 2, r.y + r.h / 2 + lift);
     ctx.rotate(view.selected === i ? 0 : r.tilt);
     drawCardFace(ctx, card, -r.w / 2, -r.h / 2, r.w, r.h, { selected: view.selected === i });
     ctx.restore();
-    text(ctx, String(i + 1), r.x + r.w / 2, r.y + r.h - 7 + lift, 11, 'rgba(255,243,214,0.9)', 'center', 900);
+    // Hotkey badge sits BELOW the card on the felt, never over the name plate.
+    const badgeY = r.y + r.h + 10 + lift;
+    ctx.beginPath(); ctx.arc(r.x + r.w / 2, badgeY, 9, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(16,8,6,0.92)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,215,106,0.85)'; ctx.lineWidth = 1.4; ctx.stroke();
+    text(ctx, String(i + 1), r.x + r.w / 2, badgeY + 0.5, 11.5, '#fff3d6', 'center', 900);
   });
   if (hand.length === 0) text(ctx, 'your hand is spent — pass to close the round', 640, 612, 16, PARCH, 'center', 400);
 }

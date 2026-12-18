@@ -67,8 +67,8 @@ export class Effects {
       const t = p.age / p.life;
       const pop = p.age < 0.16 ? 0.6 + (p.age / 0.16) * 0.55 : 1.15 - Math.min(0.15, (p.age - 0.16) * 0.2);
       ctx.globalAlpha = t > 0.72 ? Math.max(0, 1 - (t - 0.72) / 0.28) : 1;
-      ctx.font = `900 ${Math.round(30 * p.scale * pop)}px Georgia, serif`;
-      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(16,6,2,0.9)';
+      ctx.font = `900 ${Math.round(21 * p.scale * pop)}px Georgia, serif`;
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(16,6,2,0.9)'; ctx.lineJoin = 'round';
       ctx.strokeText(p.text, p.x, p.y);
       ctx.fillStyle = p.color;
       ctx.fillText(p.text, p.x, p.y);
